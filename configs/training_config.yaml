@@ -1,0 +1,101 @@
+# Llama-Tool-Specialist Training Configuration
+
+# Model Configuration
+model:
+  name: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+  max_seq_length: 2048
+  load_in_4bit: true
+
+# QLoRA Configuration
+quantization:
+  load_in_4bit: true
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+
+# LoRA Configuration
+lora:
+  r: 16  # LoRA rank
+  lora_alpha: 32  # LoRA alpha (2x rank is standard)
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+# Training Arguments
+training:
+  output_dir: "./models/llama-tool-specialist-v1"
+  num_train_epochs: 2
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 8  # Effective batch size = 16
+
+  # Optimizer
+  optim: "adamw_8bit"
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  max_grad_norm: 0.3
+
+  # Scheduler
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.1
+
+  # Precision
+  fp16: false
+  bf16: true
+
+  # Memory optimization
+  gradient_checkpointing: true
+  gradient_checkpointing_kwargs:
+    use_reentrant: false
+
+  # Logging
+  logging_steps: 10
+  logging_first_step: true
+
+  # Evaluation
+  eval_strategy: "steps"
+  eval_steps: 200
+  save_strategy: "steps"
+  save_steps: 500
+  save_total_limit: 3
+
+  # Other
+  seed: 42
+  dataloader_num_workers: 4
+  remove_unused_columns: false
+  report_to: ["tensorboard", "wandb"]
+
+  # Efficiency
+  group_by_length: false
+  dataloader_pin_memory: true
+
+# SFT Trainer Specific
+sft:
+  max_seq_length: 2048
+  packing: false
+  dataset_text_field: "text"
+  dataset_num_proc: 4
+
+# Data
+data:
+  train_file: "data/processed/train.jsonl"
+  validation_file: "data/processed/validation.jsonl"
+  train_on_completions_only: true  # Only compute loss on assistant responses
+
+# Wandb (optional - set to null to disable)
+wandb:
+  project: "llama-tool-specialist"
+  run_name: null  # Auto-generate if null
+  tags:
+    - "llama-3.1-8b"
+    - "function-calling"
+    - "qlora"
+    - "unsloth"

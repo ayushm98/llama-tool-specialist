@@ -1,0 +1,95 @@
+# Data Configuration for Llama-Tool-Specialist
+
+# Dataset Sources
+datasets:
+  glaive:
+    name: "glaiveai/glaive-function-calling-v2"
+    split: "train"
+    expected_size: 113000
+    license: "Apache-2.0"
+    description: "High-quality conversational function calling examples"
+
+  xlam:
+    name: "Salesforce/xlam-function-calling-60k"
+    split: "train"
+    expected_size: 60000
+    license: "CC-BY-4.0"
+    description: "Proven quality dataset (88.24% BFCL accuracy)"
+
+  bfcl:
+    name: "gorilla-llm/Berkeley-Function-Calling-Leaderboard"
+    split: "train"
+    expected_size: 2000
+    license: "Apache-2.0"
+    description: "Held out for evaluation only - DO NOT use for training"
+    use_for_training: false
+
+# Synthetic Data Generation
+synthetic:
+  enabled: true
+  target_count: 25000
+  categories:
+    - database_operations
+    - api_calls
+    - file_operations
+    - data_processing
+    - system_commands
+  diversity:
+    min_functions_per_example: 1
+    max_functions_per_example: 5
+    parameter_variation: high
+
+# Data Processing
+processing:
+  # Train/Val/Test split ratios
+  train_ratio: 0.85
+  validation_ratio: 0.10
+  test_ratio: 0.05
+
+  # Random seed for reproducibility
+  seed: 42
+
+  # Filtering criteria
+  filters:
+    min_length: 10  # Minimum tokens
+    max_length: 2048  # Maximum tokens (matches model context)
+    remove_duplicates: true
+    min_function_calls: 1
+
+  # Quality checks
+  quality:
+    validate_json: true
+    check_function_schema: true
+    remove_malformed: true
+
+# Format Configuration
+format:
+  template_type: "llama-3.1-chat"
+  include_system_prompt: true
+  mask_user_messages: true  # For train_on_completions_only
+
+  system_prompt: "You are a helpful assistant with access to the following functions. Use them if required to answer the user's query."
+
+# Output Configuration
+output:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  test_dir: "data/test"
+
+  # Output formats
+  train_file: "train.jsonl"
+  validation_file: "validation.jsonl"
+  test_file: "test.jsonl"
+
+  # Statistics file
+  stats_file: "dataset_statistics.json"
+
+  # Save format
+  format: "jsonl"  # JSON lines format
+  compression: null  # Can be "gzip" to save space
+
+# Caching
+cache:
+  enabled: true
+  cache_dir: "data/.cache"
+  force_redownload: false

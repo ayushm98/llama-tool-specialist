@@ -1,0 +1,346 @@
+{
+  "timestamp": "2025-11-27T18:44:03.915918",
+  "models_evaluated": [
+    "gpt-3.5-turbo",
+    "gpt-4-turbo"
+  ],
+  "results": [
+    {
+      "model": "gpt-3.5-turbo",
+      "metrics": {
+        "exact_match_accuracy": 0.625,
+        "function_name_accuracy": 0.875,
+        "parameter_accuracy": 0.75,
+        "json_validity_rate": 1.0
+      },
+      "latency": {
+        "mean_latency_ms": 1189.6349787712097,
+        "p50_latency_ms": 754.5454502105713,
+        "p95_latency_ms": 2684.0189576148978,
+        "p99_latency_ms": 3154.7782635688777
+      },
+      "total_tests": 8,
+      "errors": 0,
+      "results": [
+        {
+          "query": "What's the weather like in San Francisco?",
+          "expected": {
+            "name": "get_weather",
+            "arguments": {
+              "location": "San Francisco"
+            }
+          },
+          "predicted": {
+            "name": "get_weather",
+            "arguments": {
+              "location": "San Francisco"
+            }
+          },
+          "latency_ms": 1591.1848545074463
+        },
+        {
+          "query": "Search for 5-star hotels in New York from Dec 1 to Dec 5",
+          "expected": {
+            "name": "search_hotels",
+            "arguments": {
+              "location": "New York",
+              "check_in": "2024-12-01",
+              "check_out": "2024-12-05",
+              "rating": 5
+            }
+          },
+          "predicted": {
+            "name": "search_hotels",
+            "arguments": {
+              "location": "New York",
+              "check_in": "Dec 1",
+              "check_out": "Dec 5",
+              "rating": 5
+            }
+          },
+          "latency_ms": 726.7270088195801
+        },
+        {
+          "query": "Calculate 25 * 48",
+          "expected": {
+            "name": "calculate",
+            "arguments": {
+              "expression": "25 * 48"
+            }
+          },
+          "predicted": {
+            "name": "calculate",
+            "arguments": {
+              "expression": "25 * 48"
+            }
+          },
+          "latency_ms": 3272.468090057373
+        },
+        {
+          "query": "Get all users who registered after January 1, 2024",
+          "expected": {
+            "name": "query_database",
+            "arguments": {
+              "table": "users",
+              "conditions": {
+                "registered_after": "2024-01-01"
+              }
+            }
+          },
+          "predicted": {
+            "name": "query_database",
+            "arguments": {
+              "table": "users",
+              "fields": [
+                "id",
+                "name",
+                "registration_date"
+              ],
+              "filter": "registration_date > '2024-01-01'"
+            }
+          },
+          "latency_ms": 1370.332956314087
+        },
+        {
+          "query": "Read the contents of config.json file",
+          "expected": {
+            "name": "read_file",
+            "arguments": {
+              "filename": "config.json"
+            }
+          },
+          "predicted": {
+            "name": "read_file",
+            "arguments": {
+              "filename": "config.json"
+            }
+          },
+          "latency_ms": 782.3638916015625
+        },
+        {
+          "query": "Send an email to john@example.com with subject 'Meeting Tomorrow'",
+          "expected": {
+            "name": "send_email",
+            "arguments": {
+              "to": "john@example.com",
+              "subject": "Meeting Tomorrow"
+            }
+          },
+          "predicted": {
+            "name": "send_email",
+            "arguments": {
+              "to": "john@example.com",
+              "subject": "Meeting Tomorrow"
+            }
+          },
+          "latency_ms": 513.2408142089844
+        },
+        {
+          "query": "Get user profile for user ID 12345 using my auth token abc123",
+          "expected": {
+            "name": "api_call",
+            "arguments": {
+              "endpoint": "/user/profile",
+              "method": "GET",
+              "auth_token": "abc123",
+              "params": {
+                "user_id": "12345"
+              }
+            }
+          },
+          "predicted": {
+            "name": "api_call",
+            "arguments": {
+              "endpoint": "user/profile/12345",
+              "method": "GET",
+              "auth_token": "abc123"
+            }
+          },
+          "latency_ms": 649.9490737915039
+        },
+        {
+          "query": "Hello, how are you?",
+          "expected": null,
+          "predicted": null,
+          "latency_ms": 610.8131408691406
+        }
+      ]
+    },
+    {
+      "model": "gpt-4-turbo",
+      "metrics": {
+        "exact_match_accuracy": 0.5,
+        "function_name_accuracy": 0.875,
+        "parameter_accuracy": 0.619047619047619,
+        "json_validity_rate": 1.0
+      },
+      "latency": {
+        "mean_latency_ms": 1121.2022006511688,
+        "p50_latency_ms": 966.7314291000366,
+        "p95_latency_ms": 1771.332788467407,
+        "p99_latency_ms": 1867.0738315582275
+      },
+      "total_tests": 8,
+      "errors": 0,
+      "results": [
+        {
+          "query": "What's the weather like in San Francisco?",
+          "expected": {
+            "name": "get_weather",
+            "arguments": {
+              "location": "San Francisco"
+            }
+          },
+          "predicted": {
+            "name": "get_weather",
+            "arguments": {
+              "location": "San Francisco"
+            }
+          },
+          "latency_ms": 1549.076795578003
+        },
+        {
+          "query": "Search for 5-star hotels in New York from Dec 1 to Dec 5",
+          "expected": {
+            "name": "search_hotels",
+            "arguments": {
+              "location": "New York",
+              "check_in": "2024-12-01",
+              "check_out": "2024-12-05",
+              "rating": 5
+            }
+          },
+          "predicted": {
+            "name": "search_hotels",
+            "arguments": {
+              "location": "New York",
+              "check_in": "2023-12-01",
+              "check_out": "2023-12-05",
+              "rating": 5
+            }
+          },
+          "latency_ms": 1891.0090923309326
+        },
+        {
+          "query": "Calculate 25 * 48",
+          "expected": {
+            "name": "calculate",
+            "arguments": {
+              "expression": "25 * 48"
+            }
+          },
+          "predicted": {
+            "name": "calculate",
+            "arguments": {
+              "expression": "25*48"
+            }
+          },
+          "latency_ms": 751.544713973999
+        },
+        {
+          "query": "Get all users who registered after January 1, 2024",
+          "expected": {
+            "name": "query_database",
+            "arguments": {
+              "table": "users",
+              "conditions": {
+                "registered_after": "2024-01-01"
+              }
+            }
+          },
+          "predicted": {
+            "name": "query_database",
+            "arguments": {
+              "table": "users",
+              "fields": [
+                "id",
+                "username",
+                "registration_date"
+              ]
+            }
+          },
+          "latency_ms": 962.2588157653809
+        },
+        {
+          "query": "Read the contents of config.json file",
+          "expected": {
+            "name": "read_file",
+            "arguments": {
+              "filename": "config.json"
+            }
+          },
+          "predicted": {
+            "name": "read_file",
+            "arguments": {
+              "filename": "config.json"
+            }
+          },
+          "latency_ms": 809.7002506256104
+        },
+        {
+          "query": "Send an email to john@example.com with subject 'Meeting Tomorrow'",
+          "expected": {
+            "name": "send_email",
+            "arguments": {
+              "to": "john@example.com",
+              "subject": "Meeting Tomorrow"
+            }
+          },
+          "predicted": {
+            "name": "send_email",
+            "arguments": {
+              "to": "john@example.com",
+              "subject": "Meeting Tomorrow"
+            }
+          },
+          "latency_ms": 957.2429656982422
+        },
+        {
+          "query": "Get user profile for user ID 12345 using my auth token abc123",
+          "expected": {
+            "name": "api_call",
+            "arguments": {
+              "endpoint": "/user/profile",
+              "method": "GET",
+              "auth_token": "abc123",
+              "params": {
+                "user_id": "12345"
+              }
+            }
+          },
+          "predicted": {
+            "name": "api_call",
+            "arguments": {
+              "endpoint": "https://api.example.com/users/12345",
+              "method": "GET",
+              "auth_token": "abc123"
+            }
+          },
+          "latency_ms": 1077.5809288024902
+        },
+        {
+          "query": "Hello, how are you?",
+          "expected": null,
+          "predicted": null,
+          "latency_ms": 971.2040424346924
+        }
+      ]
+    }
+  ],
+  "cost_comparison": [
+    {
+      "model": "gpt-3.5-turbo",
+      "cost_per_call": 0.00017999999999999998,
+      "cost_per_1k": 0.18,
+      "accuracy": 0.625,
+      "latency_p50": 754.5454502105713
+    },
+    {
+      "model": "gpt-4-turbo",
+      "cost_per_call": 0.0036,
+      "cost_per_1k": 3.6,
+      "accuracy": 0.5,
+      "latency_p50": 966.7314291000366
+    }
+  ]
+}
